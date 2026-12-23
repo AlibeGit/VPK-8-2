@@ -1,0 +1,9 @@
+*.1CD
+*.1CL
+*.cfl
+1Cv8Log/
+1Cv8FTxt/
+~$*
+.env
+Thumbs.db
+.DS_Store
