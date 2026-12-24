@@ -1,0 +1,112 @@
+diff --git a/CommonModules/_КонтрольПродаж.xml b/CommonModules/_КонтрольПродаж.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..295d3aa8ae8cd280cb8cff2f4ec793fd1778e401
+--- /dev/null
++++ b/CommonModules/_КонтрольПродаж.xml
+@@ -0,0 +1,23 @@
++﻿<?xml version="1.0" encoding="UTF-8"?>
++<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
++	<CommonModule uuid="f2274917-4f8b-4f31-a781-edb754211b18">
++		<Properties>
++			<Name>_КонтрольПродаж</Name>
++			<Synonym>
++				<v8:item>
++					<v8:lang>ru</v8:lang>
++					<v8:content>Контроль продаж</v8:content>
++				</v8:item>
++			</Synonym>
++			<Comment/>
++			<Global>false</Global>
++			<ClientManagedApplication>false</ClientManagedApplication>
++			<Server>true</Server>
++			<ExternalConnection>true</ExternalConnection>
++			<ClientOrdinaryApplication>true</ClientOrdinaryApplication>
++			<ServerCall>false</ServerCall>
++			<Privileged>false</Privileged>
++			<ReturnValuesReuse>DontUse</ReturnValuesReuse>
++		</Properties>
++	</CommonModule>
++</MetaDataObject>
+\ No newline at end of file
+diff --git a/CommonModules/_КонтрольПродаж/Ext/Module.bsl b/CommonModules/_КонтрольПродаж/Ext/Module.bsl
+new file mode 100644
+index 0000000000000000000000000000000000000000..5becd99e3cf7c7951b7faf355149eed2ad39e74f
+--- /dev/null
++++ b/CommonModules/_КонтрольПродаж/Ext/Module.bsl
+@@ -0,0 +1,10 @@
++﻿Процедура КонтрольСкладаПриЗаписи(Источник, Отказ, РежимЗаписи, РежимПроведения) Экспорт
++    Если Не ЗначениеЗаполнено(Источник.СтруктурнаяЕдиница) Тогда
++        Отказ = Истина;
++        Сообщение = Новый СообщениеПользователю;
++        Сообщение.Текст = "Не указан склад. Запись расходной накладной запрещена.";
++        Сообщение.Поле = "СтруктурнаяЕдиница";
++        Сообщение.УстановитьДанные(Источник);
++        Сообщение.Сообщить();
++    КонецЕсли;
++КонецПроцедуры
+diff --git a/CommonModules/ОбщегоНазначенияУНФ/Ext/Module.bsl b/CommonModules/ОбщегоНазначенияУНФ/Ext/Module.bsl
+index 2431f46192ae226c336245485c2376f3dc675a52..ed29584fed3be6074c15b2ece7e339d2ca181226 100644
+--- a/CommonModules/ОбщегоНазначенияУНФ/Ext/Module.bsl
++++ b/CommonModules/ОбщегоНазначенияУНФ/Ext/Module.bsl
+@@ -55,3 +55,14 @@
+ КонецФункции // ЕстьРеквизитТабЧастиДокумента()
+ 
+ #КонецОбласти
++
++#Область Практика7
++
++Функция _ПроверитьЗаполнениеИНН(КонтрагентСсылка) Экспорт
++    Если Не ЗначениеЗаполнено(КонтрагентСсылка) Тогда
++        Возврат Ложь;
++    КонецЕсли;
++    Возврат СтрДлина(СокрЛП(КонтрагентСсылка.ИНН)) > 0;
++КонецФункции
++
++#КонецОбласти
+diff --git a/Configuration.xml b/Configuration.xml
+index 9e58b803a898351d410e10df8443cc52863c195d..99f82d1aec83aeaee1f18b3fe9a73c092755c56f 100644
+--- a/Configuration.xml
++++ b/Configuration.xml
+@@ -8623,6 +8623,7 @@
+ 			<CommonModule>ЯндексДоставка</CommonModule>
+ 			<CommonModule>ЯндексДоставкаКлиентСервер</CommonModule>
+ 			<CommonModule>ЯндексПереводчик</CommonModule>
++			<CommonModule>_КонтрольПродаж</CommonModule>
+ 			<CommonAttribute>КомментарийЯзык1</CommonAttribute>
+ 			<CommonAttribute>КомментарийЯзык2</CommonAttribute>
+ 			<CommonAttribute>НаименованиеЯзык1</CommonAttribute>
+@@ -9552,6 +9553,7 @@
+ 			<EventSubscription>ФункциональностьПриложенияПриИзмененииПередЗаписью</EventSubscription>
+ 			<EventSubscription>ЦенообразованиеДобавитьЗаписиОчередиЦен</EventSubscription>
+ 			<EventSubscription>ЦенообразованиеПриИзмененииКурсаВалюты</EventSubscription>
++			<EventSubscription>_КонтрольСкладаПриЗаписи</EventSubscription>
+ 			<ScheduledJob>АвтоматическоеНачислениеИСписаниеБонусныхБаллов</ScheduledJob>
+ 			<ScheduledJob>АвтоматическоеПолучениеЭДО</ScheduledJob>
+ 			<ScheduledJob>АктуализацияСостоянийПодключенныхПодписок</ScheduledJob>
+diff --git a/EventSubscriptions/_КонтрольСкладаПриЗаписи.xml b/EventSubscriptions/_КонтрольСкладаПриЗаписи.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c15485042cfff2c986898a34e4be36b7da43c8f0
+--- /dev/null
++++ b/EventSubscriptions/_КонтрольСкладаПриЗаписи.xml
+@@ -0,0 +1,20 @@
++﻿<?xml version="1.0" encoding="UTF-8"?>
++<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
++	<EventSubscription uuid="403e26b6-05f0-48e7-997e-335d77ff03fe">
++		<Properties>
++			<Name>_КонтрольСкладаПриЗаписи</Name>
++			<Synonym>
++				<v8:item>
++					<v8:lang>ru</v8:lang>
++					<v8:content>Контроль склада при записи</v8:content>
++				</v8:item>
++			</Synonym>
++			<Comment/>
++			<Source>
++				<v8:Type>cfg:DocumentObject.РасходнаяНакладная</v8:Type>
++			</Source>
++			<Event>BeforeWrite</Event>
++			<Handler>CommonModule._КонтрольПродаж.КонтрольСкладаПриЗаписи</Handler>
++		</Properties>
++	</EventSubscription>
++</MetaDataObject>
+\ No newline at end of file
