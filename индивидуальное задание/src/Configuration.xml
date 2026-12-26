@@ -266,10 +266,6 @@
 			<CommonPicture>ОперативныйУчет</CommonPicture>
 			<CommonPicture>БухгалтерскийУчет</CommonPicture>
 			<CommonPicture>Расчеты</CommonPicture>
-			<CommonPicture>БизнесПроцессы</CommonPicture>
-			<CommonPicture>Сервис</CommonPicture>
-			<CommonModule>УчебнаяПроверка</CommonModule>
-			<Catalog>Валюты</Catalog>
 			<Catalog>Номенклатура</Catalog>
 			<Catalog>Контрагенты</Catalog>
 			<Catalog>ФизическиеЛица</Catalog>
@@ -287,24 +283,17 @@
 			<Report>Продажи</Report>
 			<Report>Взаиморасчеты</Report>
 			<Report>Начисления</Report>
-			<DataProcessor>КонсольЗапросов</DataProcessor>
 			<DataProcessor>ЗаполнениеГрафика</DataProcessor>
-			<InformationRegister>РегистрАдресации</InformationRegister>
-			<InformationRegister>КурсыВалют</InformationRegister>
 			<InformationRegister>ГрафикиРаботы</InformationRegister>
-			<InformationRegister>СведенияОСотрудниках</InformationRegister>
 			<InformationRegister>МетодыСписания</InformationRegister>
 			<InformationRegister>Назначения</InformationRegister>
 			<InformationRegister>РабочееВремя</InformationRegister>
 			<AccumulationRegister>Партии</AccumulationRegister>
 			<AccumulationRegister>Продажи</AccumulationRegister>
-			<ChartOfCharacteristicTypes>СвойстваОбъектов</ChartOfCharacteristicTypes>
 			<ChartOfCharacteristicTypes>ВидыСубконто</ChartOfCharacteristicTypes>
 			<ChartOfAccounts>Управленческий</ChartOfAccounts>
 			<AccountingRegister>Управленческий</AccountingRegister>
 			<ChartOfCalculationTypes>ОсновныеНачисления</ChartOfCalculationTypes>
-			<ChartOfCalculationTypes>ДополнительныеНачисления</ChartOfCalculationTypes>
-			<ChartOfCalculationTypes>Удержания</ChartOfCalculationTypes>
 			<CalculationRegister>ОсновныеНачисления</CalculationRegister>
 		</ChildObjects>
 	</Configuration>
